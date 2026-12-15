@@ -19,7 +19,7 @@ jobs:
       contents: read
       id-token: write # the OIDC token is the credential
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # hatch-vcs style version files need the tags
       - uses: actions/setup-python@v5
