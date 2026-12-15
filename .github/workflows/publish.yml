@@ -1,0 +1,33 @@
+name: publish
+
+# Trusted publishing: PyPI verifies this workflow through OIDC, so no API token
+# is stored anywhere. Register the project on PyPI first, with this repository,
+# workflow file name and the "pypi" environment.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    name: build and publish to PyPI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/tcpshape
+    permissions:
+      contents: read
+      id-token: write # the OIDC token is the credential
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # hatch-vcs style version files need the tags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1

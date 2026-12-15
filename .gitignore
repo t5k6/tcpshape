@@ -1,0 +1,30 @@
+# Build output
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Captures carry real traffic: never commit them
+*.pcap
+*.pcapng
+capture.pcap
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

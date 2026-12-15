@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in tcpshape is wrong, or it mishandles a capture
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not attach a capture that contains real
+        traffic — redact addresses, or describe the frames instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The exact command, and the capture format if relevant
+      placeholder: |
+        tcpshape profile capture.pcapng --port 12000
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: tcpshape version
+      description: Output of `tcpshape --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and Python version, plus the capture source (tshark/tcpdump/dumpcap/tcpshape capture) if known
+      placeholder: openATV 8.0.1, armv7l, Python 3.14.9, capture from `tcpshape capture`
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The full command output or traceback, with addresses redacted
+      render: text
+    validations:
+      required: false
